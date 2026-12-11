@@ -102,7 +102,10 @@ export function CollectionShowcase({
   };
 
   return (
-    <section id="collections" className="relative bg-[#542B22] text-[#FFF7EB]">
+    <section
+      id="collections"
+      className="relative bg-[#542B22] text-[#FFF7EB] overflow-x-clip"
+    >
       {/* Part 1: Horizontal Scrolling Collection Runway */}
       <div
         ref={horizontalWrapperRef}

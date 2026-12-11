@@ -14,18 +14,15 @@
     --hairline-ivory: rgba(255, 247, 235, 0.22);
   }
 
-  html {
+  html,
+  body,
+  #root {
     background-color: var(--ivory);
     color: var(--brown);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     scroll-behavior: auto;
     overflow-x: clip;
-  }
-
-  body {
-    background-color: var(--ivory);
-    color: var(--brown);
-    overflow-x: clip;
+    max-width: 100%;
     margin: 0;
   }
 }

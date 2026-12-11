@@ -65,7 +65,7 @@ export function ProductDetailModal({
 
         {/* Left Editorial Gallery */}
         <div className="lg:col-span-6 bg-[#EFE2CF] p-5 sm:p-7 flex flex-col justify-between">
-          <div className="aspect-[3/4] max-h-[56vh] mx-auto w-full overflow-hidden border border-[#542B22]/15">
+          <div className="aspect-[3/4] max-h-[54vh] mx-auto w-auto max-w-full overflow-hidden border border-[#542B22]/15">
             <img
               src={displaySrc}
               alt={product.name}
@@ -100,7 +100,7 @@ export function ProductDetailModal({
         </div>
 
         {/* Right Atelier Dossier */}
-        <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between">
+        <div className="lg:col-span-6 p-5 sm:p-7 flex flex-col justify-between">
           <div>
             <div className="flex items-center gap-3 font-mono-editorial text-[10px] tracking-[0.24em] uppercase text-[#C58B32]">
               <span>{product.collection}</span>
@@ -108,26 +108,26 @@ export function ProductDetailModal({
               <span>{product.origin}</span>
             </div>
 
-            <p className="mt-4 font-devanagari text-xl text-[#861C2D]">
+            <p className="mt-3 font-devanagari text-lg text-[#861C2D]">
               {product.marathiName}
             </p>
-            <h3 className="mt-1 font-serif-luxury text-3xl sm:text-4xl font-normal leading-tight">
+            <h3 className="mt-1 font-serif-luxury text-2xl sm:text-3xl font-normal leading-tight pr-8">
               {product.name}
             </h3>
 
-            <p className="mt-4 font-serif-luxury text-3xl text-[#861C2D]">
+            <p className="mt-3 font-serif-luxury text-2xl sm:text-3xl text-[#861C2D]">
               {formatINR(product.price)}
             </p>
             <p className="font-mono-editorial text-[9px] tracking-[0.2em] uppercase text-[#542B22]/55">
               Inclusive of Silk Mark Certificate &amp; Insured Delivery
             </p>
 
-            <p className="mt-6 text-sm sm:text-base font-light leading-relaxed text-[#542B22]/85">
+            <p className="mt-4 text-sm font-light leading-relaxed text-[#542B22]/85">
               {product.story}
             </p>
 
             {/* Specifications Table */}
-            <dl className="mt-8 space-y-3 border-t border-b border-[#542B22]/15 py-5 text-xs sm:text-sm">
+            <dl className="mt-5 space-y-2 border-t border-b border-[#542B22]/15 py-3.5 text-xs">
               <div className="grid grid-cols-3 gap-2">
                 <dt className="font-mono-editorial text-[10px] tracking-[0.18em] uppercase text-[#542B22]/60">
                   Weave Time
@@ -161,7 +161,7 @@ export function ProductDetailModal({
             </dl>
           </div>
 
-          <div className="mt-8 space-y-4">
+          <div className="mt-5 space-y-3">
             <div className="flex flex-wrap items-center gap-3">
               <button
                 type="button"

@@ -1,5 +1,19 @@
 export type CollectionCategory = 'Paithani' | 'Banarasi' | 'Silk' | 'Designer';
 
+export const BRAND_CONTACT = {
+  brandName: 'Kulswamini Saree',
+  marathiName: 'कुलस्वामिनी साडी',
+  tagline: 'परंपरा • सौंदर्य • विश्वास',
+  phoneDisplay: '+91 98231 47890',
+  phoneHref: 'tel:+919823147890',
+  whatsappNumber: '919823147890',
+  email: 'concierge@kulswaminisaree.com',
+  emailHref: 'mailto:concierge@kulswaminisaree.com',
+  instagramHandle: '@kulswaminisaree',
+  instagramUrl: 'https://www.instagram.com/kulswaminisaree/',
+  flagshipAddress: '642 Laxmi Road, Sadashiv Peth, Pune 411030',
+} as const;
+
 export interface SareeProduct {
   id: string;
   name: string;

@@ -1,6 +1,14 @@
-import { useEffect, useState } from 'react';
-import { X, Minus, Plus, Trash2, MessageCircle, CheckCircle2 } from 'lucide-react';
-import type { SareeProduct } from '../data/sarees';
+import { useEffect, useState, type FormEvent } from 'react';
+import {
+  X,
+  Minus,
+  Plus,
+  Trash2,
+  MessageCircle,
+  CheckCircle2,
+  AlertCircle,
+} from 'lucide-react';
+import { BRAND_CONTACT, type SareeProduct } from '../data/sarees';
 
 export interface CartItem {
   product: SareeProduct;
@@ -31,18 +39,28 @@ export function ShoppingBagDrawer({
   onRemove,
   onClearBag,
 }: ShoppingBagDrawerProps) {
-  const [orderPlaced, setOrderPlaced] = useState(false);
+  const [clientName, setClientName] = useState('');
+  const [clientPhone, setClientPhone] = useState('');
+  const [formError, setFormError] = useState('');
+  const [reservationCode, setReservationCode] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isOpen) {
-      setOrderPlaced(false);
+      setFormError('');
+      setReservationCode(null);
       return;
     }
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -63,6 +81,28 @@ export function ShoppingBagDrawer({
       .join('\n')}\nTotal: ${formatINR(subtotal)}`
   );
 
+  const handleReserveSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    const trimmedName = clientName.trim();
+    const digits = clientPhone.replace(/\D/g, '');
+
+    if (trimmedName.length < 2) {
+      setFormError('Please enter your full name for the atelier fitting.');
+      return;
+    }
+    if (digits.length < 10) {
+      setFormError('Please enter a valid 10-digit mobile or WhatsApp number.');
+      return;
+    }
+
+    setFormError('');
+    const refId = `KS-${Math.floor(100000 + Math.random() * 900000)}`;
+    setReservationCode(refId);
+    setClientName('');
+    setClientPhone('');
+    onClearBag();
+  };
+
   return (
     <div
       role="dialog"
@@ -76,7 +116,7 @@ export function ShoppingBagDrawer({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-[#542B22]/15 px-6 py-5">
+        <div className="flex items-center justify-between border-b border-[#542B22]/15 px-5 sm:px-6 py-5">
           <div>
             <p className="font-mono-editorial text-[10px] tracking-[0.24em] uppercase text-[#C58B32]">
               Kulswamini Atelier
@@ -96,19 +136,22 @@ export function ShoppingBagDrawer({
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-6 py-6">
-          {orderPlaced ? (
-            <div className="flex h-full flex-col items-center justify-center text-center py-12">
+        <div className="flex-1 overflow-y-auto px-5 sm:px-6 py-6">
+          {reservationCode ? (
+            <div className="flex h-full flex-col items-center justify-center text-center py-10">
               <CheckCircle2 className="h-12 w-12 text-[#861C2D] stroke-[1.4]" />
               <p className="mt-4 font-devanagari text-lg text-[#861C2D]">
                 धन्यवाद — आपली निवड नोंदवली आहे
               </p>
               <h3 className="mt-2 font-serif-luxury text-3xl text-[#542B22]">
-                Atelier Reservation Received
+                Atelier Reservation Confirmed
               </h3>
+              <p className="mt-2 font-mono-editorial text-[11px] tracking-[0.2em] uppercase text-[#C58B32]">
+                Reference: {reservationCode}
+              </p>
               <p className="mt-3 text-sm font-light leading-relaxed text-[#542B22]/80 max-w-xs">
-                Our senior stylist in Pune will connect with you shortly to
-                confirm fall-pico finishing and insured white-glove dispatch.
+                Our senior stylist in Pune will contact you shortly to confirm
+                fall-pico finishing and insured white-glove dispatch.
               </p>
               <button
                 type="button"
@@ -157,7 +200,7 @@ export function ShoppingBagDrawer({
                           type="button"
                           onClick={() => onRemove(product.id)}
                           aria-label={`Remove ${product.name}`}
-                          className="text-[#542B22]/50 hover:text-[#861C2D] transition-colors"
+                          className="text-[#542B22]/50 hover:text-[#861C2D] transition-colors p-1"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -200,9 +243,13 @@ export function ShoppingBagDrawer({
           )}
         </div>
 
-        {/* Footer Totals */}
-        {items.length > 0 && !orderPlaced && (
-          <div className="border-t border-[#542B22]/15 bg-[#F8EDDB] px-6 py-6 space-y-4">
+        {/* Footer Totals & Validated Reservation Form */}
+        {items.length > 0 && !reservationCode && (
+          <form
+            noValidate
+            onSubmit={handleReserveSubmit}
+            className="border-t border-[#542B22]/15 bg-[#F8EDDB] px-5 sm:px-6 py-5 space-y-3"
+          >
             <div className="flex items-baseline justify-between">
               <span className="font-mono-editorial text-[11px] tracking-[0.22em] uppercase text-[#542B22]/70">
                 Atelier Subtotal
@@ -211,34 +258,75 @@ export function ShoppingBagDrawer({
                 {formatINR(subtotal)}
               </span>
             </div>
-            <p className="text-[11px] text-[#542B22]/65">
-              Complimentary muslin storage wrap, Silk Mark authentication &amp;
-              insured pan-India shipping included.
-            </p>
 
-            <div className="grid grid-cols-1 gap-2.5 pt-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label
+                  htmlFor="bag-client-name"
+                  className="block font-mono-editorial text-[9px] tracking-[0.18em] uppercase text-[#542B22]/70 mb-1"
+                >
+                  Your Name
+                </label>
+                <input
+                  id="bag-client-name"
+                  type="text"
+                  value={clientName}
+                  onChange={(e) => {
+                    setClientName(e.target.value);
+                    if (formError) setFormError('');
+                  }}
+                  className="w-full border border-[#542B22]/25 bg-[#FFF7EB] px-3 py-2 text-xs text-[#542B22] focus:border-[#861C2D] focus:outline-none"
+                />
+              </div>
+              <div>
+                <label
+                  htmlFor="bag-client-phone"
+                  className="block font-mono-editorial text-[9px] tracking-[0.18em] uppercase text-[#542B22]/70 mb-1"
+                >
+                  Mobile / WhatsApp
+                </label>
+                <input
+                  id="bag-client-phone"
+                  type="tel"
+                  value={clientPhone}
+                  onChange={(e) => {
+                    setClientPhone(e.target.value);
+                    if (formError) setFormError('');
+                  }}
+                  className="w-full border border-[#542B22]/25 bg-[#FFF7EB] px-3 py-2 text-xs text-[#542B22] focus:border-[#861C2D] focus:outline-none"
+                />
+              </div>
+            </div>
+
+            {formError && (
+              <p
+                role="alert"
+                className="flex items-center gap-1.5 text-xs text-[#861C2D]"
+              >
+                <AlertCircle className="h-3.5 w-3.5 shrink-0" />
+                <span>{formError}</span>
+              </p>
+            )}
+
+            <div className="grid grid-cols-1 gap-2 pt-1">
               <button
-                type="button"
-                onClick={() => {
-                  setOrderPlaced(true);
-                  onClearBag();
-                }}
+                type="submit"
                 className="w-full border border-[#861C2D] bg-[#861C2D] py-3.5 font-mono-editorial text-[11px] tracking-[0.22em] uppercase text-[#FFF7EB] hover:bg-[#542B22] hover:border-[#542B22] transition-colors"
               >
                 Reserve Piece &amp; Request Fitting
               </button>
 
               <a
-                href={`https://wa.me/919823000000?text=${whatsappText}`}
+                href={`https://wa.me/${BRAND_CONTACT.whatsappNumber}?text=${whatsappText}`}
                 target="_blank"
-                rel="noreferrer"
-                className="w-full inline-flex items-center justify-center gap-2 border border-[#542B22]/30 bg-transparent py-3 font-mono-editorial text-[10px] tracking-[0.2em] uppercase text-[#542B22] hover:border-[#861C2D] hover:text-[#861C2D] transition-colors"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2 border border-[#542B22]/30 bg-transparent py-2.5 font-mono-editorial text-[10px] tracking-[0.2em] uppercase text-[#542B22] hover:border-[#861C2D] hover:text-[#861C2D] transition-colors"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 <span>Order via WhatsApp Concierge</span>
               </a>
             </div>
-          </div>
+          </form>
         )}
       </div>
     </div>

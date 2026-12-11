@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDownRight } from 'lucide-react';
+import { BRAND_CONTACT } from '../data/sarees';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -185,7 +186,7 @@ export function SignatureCampaign() {
           {/* Campaign Overlay Typography */}
           <div className="relative z-10 mx-auto max-w-5xl px-6 text-center">
             <p className="font-mono-editorial text-[11px] tracking-[0.3em] uppercase text-[#DFB773]">
-              05 / Signature Bridal Campaign • 2026
+              05 / Signature Bridal Campaign • {new Date().getFullYear()}
             </p>
             <p className="mt-3 font-devanagari text-xl sm:text-2xl text-[#FFF7EB]/95">
               राजेशाही नववधू सोहळा
@@ -228,9 +229,9 @@ export function SignatureCampaign() {
               </button>
 
               <a
-                href="https://wa.me/919823000000?text=Namaste%20Kulswamini%20Saree%2C%20I%20would%20like%20to%20book%20a%20private%20bridal%20trousseau%20consultation."
+                href={`https://wa.me/${BRAND_CONTACT.whatsappNumber}?text=Namaste%20Kulswamini%20Saree%2C%20I%20would%20like%20to%20book%20a%20private%20bridal%20trousseau%20consultation.`}
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 border border-[#FFF7EB]/45 bg-[#260E0A]/40 backdrop-blur-sm px-7 py-3.5 font-mono-editorial text-[11px] tracking-[0.22em] uppercase text-[#FFF7EB] transition-colors duration-300 hover:border-[#DFB773] hover:text-[#DFB773]"
               >
                 <span>Book Bridal Salon</span>
